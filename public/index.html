@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="Field Service Meeting Helper — Leading NWT Scriptures, encouraging comments, and 3 audience questions in English, German, and Vietnamese." />
+  <meta name="theme-color" content="#2b4c7e" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0f1419" media="(prefers-color-scheme: dark)" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Field Service — Scripture &amp; Discussion</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header class="top-bar">
+      <div class="top-bar-inner">
+        <button id="brandBtn" class="brand" type="button" aria-label="Home">
+          <span class="brand-icon" aria-hidden="true">📖</span>
+          <span class="brand-text">
+            <strong id="appTitle">Field Service</strong>
+            <small id="appSubtitle">Scripture &amp; Discussion</small>
+          </span>
+        </button>
+
+        <div class="top-actions">
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+            <button type="button" class="lang-btn" data-lang="de">DE</button>
+            <button type="button" class="lang-btn" data-lang="vi">VI</button>
+          </div>
+          <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle theme" title="Toggle theme">
+            <span id="themeIcon" aria-hidden="true">🌙</span>
+          </button>
+          <button id="syncBtn" class="icon-btn" type="button" aria-label="Sync & Backup" title="Sync & Backup">
+            <span aria-hidden="true">🔄</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div id="updateBanner" class="banner hidden" role="status">
+      <button id="reloadBtn" type="button" class="banner-btn"></button>
+    </div>
+
+    <main class="main-content">
+      <section id="listView" class="view">
+        <div class="status-row">
+          <span id="progressText" class="progress-pill"></span>
+          <span id="syncStatus" class="status-pill"></span>
+        </div>
+
+        <div class="search-wrap">
+          <input id="searchInput" type="search" class="search-input" autocomplete="off" />
+        </div>
+
+        <div class="filter-row" role="tablist">
+          <button type="button" class="filter-pill active" data-filter="all"></button>
+          <button type="button" class="filter-pill" data-filter="pending"></button>
+          <button type="button" class="filter-pill" data-filter="done"></button>
+          <button type="button" class="filter-pill" data-filter="favorites"></button>
+        </div>
+
+        <div id="cardList" class="card-list"></div>
+        <p id="emptyState" class="empty-state hidden"></p>
+      </section>
+
+      <section id="detailView" class="view hidden">
+        <div class="detail-top">
+          <button id="backBtn" type="button" class="ghost-btn"></button>
+          <div class="detail-actions">
+            <button id="favBtn" type="button" class="pill-btn"></button>
+            <button id="doneBtn" type="button" class="pill-btn primary"></button>
+          </div>
+        </div>
+
+        <article class="detail-card">
+          <div class="detail-meta">
+            <span id="detailTheme" class="theme-tag"></span>
+            <span id="detailOrder" class="order-tag"></span>
+          </div>
+          <h1 id="detailTitle" class="detail-title"></h1>
+          <p id="detailRef" class="detail-ref"></p>
+
+          <section class="scripture-box">
+            <h2 id="scriptureLabel" class="section-label"></h2>
+            <blockquote id="detailScripture" class="scripture-quote"></blockquote>
+          </section>
+
+          <section class="comments-box">
+            <h2 id="commentsLabel" class="section-label"></h2>
+            <div id="detailComments" class="comments-list"></div>
+          </section>
+
+          <section class="questions-box">
+            <h2 id="questionsLabel" class="section-label"></h2>
+            <ol id="detailQuestions" class="questions-list"></ol>
+          </section>
+
+          <section class="notes-box">
+            <label for="notesInput" id="notesLabel" class="section-label"></label>
+            <textarea id="notesInput" class="notes-input" rows="3"></textarea>
+          </section>
+        </article>
+
+        <nav class="detail-nav">
+          <button id="prevBtn" type="button" class="nav-btn"></button>
+          <button id="nextBtn" type="button" class="nav-btn"></button>
+        </nav>
+      </section>
+    </main>
+
+    <div id="installBar" class="install-bar hidden">
+      <button id="installBtn" type="button" class="install-btn"></button>
+    </div>
+
+    <dialog id="syncDialog" class="sync-dialog">
+      <div class="dialog-header">
+        <h2 id="syncDialogTitle">Sync &amp; Backup</h2>
+        <button id="closeSyncBtn" type="button" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+      <div class="dialog-body">
+        <p id="syncMeta" class="sync-meta"></p>
+        <div class="dialog-actions">
+          <button id="exportBtn" type="button" class="pill-btn primary"></button>
+          <button id="importBtn" type="button" class="pill-btn"></button>
+        </div>
+        <textarea id="syncText" class="notes-input" rows="4" placeholder="JSON sync data..."></textarea>
+        <p id="syncFeedback" class="sync-feedback"></p>
+      </div>
+    </dialog>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

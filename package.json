@@ -1,0 +1,13 @@
+{
+  "name": "fs",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Multi-language (EN/DE/VI) field service meeting PWA with NWT scriptures, encouraging comments, and 3 audience questions.",
+  "scripts": {
+    "build": "node scripts/build-data.mjs",
+    "validate": "node scripts/validate.mjs",
+    "test": "node scripts/validate.mjs && node --test tests/*.test.mjs",
+    "serve": "npx --yes serve public -l 4173"
+  }
+}
